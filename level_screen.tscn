@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://co55grn1w3wax"]
+
+[ext_resource type="Texture2D" uid="uid://b6f6yiaihfn6f" path="res://ddc2a1b6-7f17-4d8b-8d3b-dd681f2f4551.jpg" id="1_0ffvs"]
+[ext_resource type="Texture2D" uid="uid://dherk6gpmg3m4" path="res://image-Photoroom.png" id="2_0ffvs"]
+
+[node name="level_screen" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 7000.0
+offset_bottom = 3938.0
+scale = Vector2(0.1645098, 0.1645098)
+texture = ExtResource("1_0ffvs")
+
+[node name="EggContainer" type="HBoxContainer" parent="."]
+offset_left = 180.0
+offset_top = 130.0
+offset_right = 3169.6094
+offset_bottom = 684.0
+scale = Vector2(0.2759558, 0.2759558)
+
+[node name="Egg" type="TextureRect" parent="EggContainer"]
+layout_mode = 2
+texture = ExtResource("2_0ffvs")
+
+[node name="Egg2" type="TextureRect" parent="EggContainer"]
+layout_mode = 2
+texture = ExtResource("2_0ffvs")
+
+[node name="Egg3" type="TextureRect" parent="EggContainer"]
+layout_mode = 2
+texture = ExtResource("2_0ffvs")
+
+[node name="Egg4" type="TextureRect" parent="EggContainer"]
+layout_mode = 2
+texture = ExtResource("2_0ffvs")
+
+[node name="Egg5" type="TextureRect" parent="EggContainer"]
+layout_mode = 2
+texture = ExtResource("2_0ffvs")
+
+[node name="Timer" type="RichTextLabel" parent="."]
+offset_top = 488.0
+offset_right = 1151.0
+offset_bottom = 621.0
+theme_override_colors/default_color = Color(0.38039216, 0, 0.7764706, 1)
+theme_override_font_sizes/normal_font_size = 80
+text = "0.0"
+horizontal_alignment = 1
+
+[node name="Level" type="RichTextLabel" parent="."]
+offset_left = -2.0
+offset_top = 278.0
+offset_right = 1150.0
+offset_bottom = 396.0
+theme_override_colors/default_color = Color(0.38010353, 0.0018052883, 0.7747633, 1)
+theme_override_font_sizes/normal_font_size = 65
+text = "Level #"
+horizontal_alignment = 1

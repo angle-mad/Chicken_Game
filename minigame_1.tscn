@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://ds353j7tvg4hn"]
+
+[ext_resource type="Texture2D" uid="uid://dle34cjfqc4x8" path="res://red_pattern.png" id="1_2n61g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfs2c"]
+size = Vector2(202, 40)
+
+[node name="Minigame_1" type="Node2D"]
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scale = Vector2(0.9960751, 0.8045286)
+repeat_size = Vector2(805, 0)
+
+[node name="Background" type="TextureRect" parent="Parallax2D"]
+offset_right = 1074.0
+offset_bottom = 805.0
+texture = ExtResource("1_2n61g")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-41, 538.99994)
+scale = Vector2(6.0392227, 6.0392227)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+offset_right = 202.0
+offset_bottom = 40.0
+color = Color(0.8043372, 0.000523085, 0.80754113, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(101, 20)
+shape = SubResource("RectangleShape2D_tfs2c")

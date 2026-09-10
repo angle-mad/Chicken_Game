@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvbg2y1t78lc5"]
+
+[ext_resource type="Script" uid="uid://c170qmohwg5wj" path="res://rich_text_label.gd" id="1_qdhxh"]
+
+[node name="RichTextLabel" type="RichTextLabel"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qdhxh")
