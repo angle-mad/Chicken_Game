@@ -1,11 +1,63 @@
-[gd_scene load_steps=3 format=3 uid="uid://ds353j7tvg4hn"]
+[gd_scene load_steps=14 format=3 uid="uid://ds353j7tvg4hn"]
 
 [ext_resource type="Texture2D" uid="uid://dle34cjfqc4x8" path="res://red_pattern.png" id="1_2n61g"]
+[ext_resource type="Script" uid="uid://dssyb1wdfop4r" path="res://minigame_1.gd" id="1_wh6qq"]
+[ext_resource type="PackedScene" uid="uid://b68pv6ojyyb0r" path="res://player.tscn" id="2_gi7k6"]
+[ext_resource type="Script" uid="uid://tlqcygivmosm" path="res://collectable.gd" id="3_r6gmb"]
+[ext_resource type="Texture2D" uid="uid://oce5snx2qyt1" path="res://Huevo.png" id="6_jife1"]
+[ext_resource type="Script" uid="uid://c170qmohwg5wj" path="res://rich_text_label.gd" id="6_or1ld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfs2c"]
 size = Vector2(202, 40)
 
+[sub_resource type="Animation" id="Animation_0hvi2"]
+resource_name = "Floating"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Egg:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(765, 459), Vector2(765, 474)]
+}
+
+[sub_resource type="Animation" id="Animation_r6gmb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Egg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(765, 459)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wh6qq"]
+_data = {
+&"Floating": SubResource("Animation_0hvi2"),
+&"RESET": SubResource("Animation_r6gmb")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0hvi2"]
+radius = 33.37664
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_or1ld"]
+size = Vector2(130, 603)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jife1"]
+size = Vector2(1273.25, 49)
+
 [node name="Minigame_1" type="Node2D"]
+script = ExtResource("1_wh6qq")
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
 scale = Vector2(0.9960751, 0.8045286)
@@ -28,3 +80,172 @@ color = Color(0.8043372, 0.000523085, 0.80754113, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(101, 20)
 shape = SubResource("RectangleShape2D_tfs2c")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(574, 350)
+scale = Vector2(2.479222, 2.0792239)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
+offset_right = 202.0
+offset_bottom = 40.0
+color = Color(0.8043372, 0.000523085, 0.80754113, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(101, 20)
+shape = SubResource("RectangleShape2D_tfs2c")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(43, 227)
+scale = Vector2(1.9192226, 2.0792239)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D3"]
+offset_right = 202.0
+offset_bottom = 40.0
+color = Color(0.8043372, 0.000523085, 0.80754113, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(101, 20)
+shape = SubResource("RectangleShape2D_tfs2c")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(588, 121)
+scale = Vector2(1.9192226, 2.0792239)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D4"]
+offset_right = 202.0
+offset_bottom = 40.0
+color = Color(0.8043372, 0.000523085, 0.80754113, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(101, 20)
+shape = SubResource("RectangleShape2D_tfs2c")
+
+[node name="Player" parent="." instance=ExtResource("2_gi7k6")]
+position = Vector2(337, 496.99997)
+
+[node name="EggNode" type="Node2D" parent="."]
+position = Vector2(24, -7)
+script = ExtResource("3_r6gmb")
+metadata/_edit_group_ = true
+
+[node name="Egg" type="TextureRect" parent="EggNode"]
+offset_left = 765.0
+offset_top = 459.0
+offset_right = 1319.0
+offset_bottom = 1013.01245
+scale = Vector2(0.10279378, 0.10279378)
+texture = ExtResource("6_jife1")
+
+[node name="Floating_Animation" type="AnimationPlayer" parent="EggNode"]
+libraries = {
+&"": SubResource("AnimationLibrary_wh6qq")
+}
+autoplay = "Floating"
+
+[node name="Area2D" type="Area2D" parent="EggNode"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EggNode/Area2D"]
+position = Vector2(795, 494)
+shape = SubResource("CircleShape2D_0hvi2")
+
+[node name="EggNode2" type="Node2D" parent="."]
+position = Vector2(321, -102)
+script = ExtResource("3_r6gmb")
+metadata/_edit_group_ = true
+
+[node name="Egg" type="TextureRect" parent="EggNode2"]
+offset_left = 765.0
+offset_top = 459.0
+offset_right = 1319.0
+offset_bottom = 1013.00635
+scale = Vector2(0.10279378, 0.10279378)
+texture = ExtResource("6_jife1")
+
+[node name="Floating_Animation" type="AnimationPlayer" parent="EggNode2"]
+libraries = {
+&"": SubResource("AnimationLibrary_wh6qq")
+}
+autoplay = "Floating"
+
+[node name="Area2D" type="Area2D" parent="EggNode2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EggNode2/Area2D"]
+position = Vector2(795, 494)
+shape = SubResource("CircleShape2D_0hvi2")
+
+[node name="EggNode3" type="Node2D" parent="."]
+position = Vector2(-297, -280)
+script = ExtResource("3_r6gmb")
+
+[node name="Egg" type="TextureRect" parent="EggNode3"]
+offset_left = 765.0
+offset_top = 459.0
+offset_right = 1319.0
+offset_bottom = 1013.02124
+scale = Vector2(0.10279378, 0.10279378)
+texture = ExtResource("6_jife1")
+
+[node name="Floating_Animation" type="AnimationPlayer" parent="EggNode3"]
+libraries = {
+&"": SubResource("AnimationLibrary_wh6qq")
+}
+autoplay = "Floating"
+
+[node name="Area2D" type="Area2D" parent="EggNode3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EggNode3/Area2D"]
+position = Vector2(795, 494)
+shape = SubResource("CircleShape2D_0hvi2")
+
+[node name="EggNode4" type="Node2D" parent="."]
+position = Vector2(83, -454)
+script = ExtResource("3_r6gmb")
+metadata/_edit_group_ = true
+
+[node name="Egg" type="TextureRect" parent="EggNode4"]
+offset_left = 765.0
+offset_top = 459.0
+offset_right = 1319.0
+offset_bottom = 1013.00867
+scale = Vector2(0.10279378, 0.10279378)
+texture = ExtResource("6_jife1")
+
+[node name="Floating_Animation" type="AnimationPlayer" parent="EggNode4"]
+libraries = {
+&"": SubResource("AnimationLibrary_wh6qq")
+}
+autoplay = "Floating"
+
+[node name="Area2D" type="Area2D" parent="EggNode4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EggNode4/Area2D"]
+position = Vector2(795, 494)
+shape = SubResource("CircleShape2D_0hvi2")
+
+[node name="ThemedTimer" type="Node2D" parent="."]
+script = ExtResource("6_or1ld")
+
+[node name="timer" type="RichTextLabel" parent="ThemedTimer"]
+offset_left = -23.0
+offset_top = -6.0
+offset_right = 142.0
+offset_bottom = 134.0
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 70
+text = "0.0"
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+position = Vector2(1217, 273.5)
+
+[node name="Edges" type="CollisionShape2D" parent="StaticBody2D5"]
+shape = SubResource("RectangleShape2D_or1ld")
+
+[node name="Edges2" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(-1282, 22.5)
+shape = SubResource("RectangleShape2D_or1ld")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(-571.375, -327.5)
+shape = SubResource("RectangleShape2D_jife1")

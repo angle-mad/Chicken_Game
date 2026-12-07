@@ -1,5 +1,5 @@
 extends Node
 
-var minigames = 0;
+var minigames_done = 1;
 
 var lives = 5

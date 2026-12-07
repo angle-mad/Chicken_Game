@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://co55grn1w3wax"]
+[gd_scene load_steps=4 format=3 uid="uid://co55grn1w3wax"]
 
 [ext_resource type="Texture2D" uid="uid://b6f6yiaihfn6f" path="res://ddc2a1b6-7f17-4d8b-8d3b-dd681f2f4551.jpg" id="1_0ffvs"]
-[ext_resource type="Texture2D" uid="uid://dherk6gpmg3m4" path="res://image-Photoroom.png" id="2_0ffvs"]
+[ext_resource type="Script" uid="uid://gmmsbledb1yi" path="res://timer_screen.gd" id="1_evpp5"]
+[ext_resource type="Texture2D" uid="uid://oce5snx2qyt1" path="res://Huevo.png" id="3_evpp5"]
 
 [node name="level_screen" type="Node2D"]
+script = ExtResource("1_evpp5")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 offset_right = 7000.0
@@ -20,23 +22,28 @@ scale = Vector2(0.2759558, 0.2759558)
 
 [node name="Egg" type="TextureRect" parent="EggContainer"]
 layout_mode = 2
-texture = ExtResource("2_0ffvs")
+texture = ExtResource("3_evpp5")
+expand_mode = 2
 
 [node name="Egg2" type="TextureRect" parent="EggContainer"]
 layout_mode = 2
-texture = ExtResource("2_0ffvs")
+texture = ExtResource("3_evpp5")
+expand_mode = 2
 
 [node name="Egg3" type="TextureRect" parent="EggContainer"]
 layout_mode = 2
-texture = ExtResource("2_0ffvs")
+texture = ExtResource("3_evpp5")
+expand_mode = 2
 
 [node name="Egg4" type="TextureRect" parent="EggContainer"]
 layout_mode = 2
-texture = ExtResource("2_0ffvs")
+texture = ExtResource("3_evpp5")
+expand_mode = 2
 
 [node name="Egg5" type="TextureRect" parent="EggContainer"]
 layout_mode = 2
-texture = ExtResource("2_0ffvs")
+texture = ExtResource("3_evpp5")
+expand_mode = 2
 
 [node name="Timer" type="RichTextLabel" parent="."]
 offset_top = 488.0

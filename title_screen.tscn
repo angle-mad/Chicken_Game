@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://cny561cb0wjd1"]
+[gd_scene load_steps=3 format=3 uid="uid://cny561cb0wjd1"]
 
+[ext_resource type="Script" uid="uid://p0xlsofp2no5" path="res://title_screen.gd" id="1_ak2if"]
 [ext_resource type="Texture2D" uid="uid://c2fpl0eqwnhf3" path="res://dextar-studio-l-924IyJ0_g-unsplash.jpg" id="1_v6p8y"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Title_screen" type="Node2D"]
+script = ExtResource("1_ak2if")
 
 [node name="Background" type="TextureRect" parent="."]
 offset_right = 1149.9443
@@ -30,10 +32,9 @@ offset_bottom = 452.0
 layout_mode = 2
 text = "Start Game"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-text = "Settings"
-
 [node name="Button3" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 text = "Quit Game"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
